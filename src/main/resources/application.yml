@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: RAG Knowledge Assistant
+  sql:
+    init:
+      mode: always
+  ai:
+    openai:
+      api-key: ${AIXORA_STORE_API_KEY:}
+      base-url: ${AIXORA_STORE_BASE_URL:http://localhost:65293/v1}
+      chat:
+        options:
+          model: gpt-5.2
+          temperature: 0.2
+      embedding:
+        api-key: ${MODELSCOPE_API_KEY:${SILICONFLOW_API_KEY:}}
+        base-url: ${EMBEDDING_BASE_URL:https://api-inference.modelscope.cn}
+        options:
+          model: ${EMBEDDING_MODEL:Qwen/Qwen3-Embedding-8B}
+          encoding-format: float
+          dimensions: ${PGVECTOR_DIMENSIONS:4096}
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        index-type: ${PGVECTOR_INDEX_TYPE:none}
+        distance-type: cosine_distance
+        dimensions: ${PGVECTOR_DIMENSIONS:4096}
+  datasource:
+    url: ${POSTGRES_URL:jdbc:postgresql://localhost:5432/postgres}
+    username: ${POSTGRES_USERNAME:postgres}
+    password: ${POSTGRES_PASSWORD:postgres}
+
+app:
+  document-storage:
+    root-path: storage/documents

@@ -1,0 +1,647 @@
+{
+    "generatedAt":  "2026-05-29T19:44:32",
+    "baseUrl":  "http://localhost:8080",
+    "knowledgeBaseId":  1,
+    "knowledgeBaseName":  "rag-eval-20260529194422",
+    "documentId":  1,
+    "documentPath":  "E:\\RAG Knowledge Assistant\\docs\\rag-evaluation-corpus.md",
+    "questionsPath":  "E:\\RAG Knowledge Assistant\\docs\\rag-evaluation-questions.json",
+    "topK":  5,
+    "similarityThreshold":  0.35,
+    "total":  10,
+    "hitCount":  9,
+    "hitRate":  0.9,
+    "averageRetrievedCount":  5.0,
+    "averageElapsedMs":  441.4,
+    "totalElapsedMs":  4419,
+    "raw":  {
+                "total":  10,
+                "hitCount":  9,
+                "hitRate":  0.9,
+                "averageRetrievedCount":  5.0,
+                "averageElapsedMs":  441.4,
+                "totalElapsedMs":  4419,
+                "items":  [
+                              {
+                                  "question":  "Why does this project use asynchronous document vectorization after upload?",
+                                  "hit":  true,
+                                  "retrievedCount":  5,
+                                  "vectorHitCount":  10,
+                                  "keywordHitCount":  7,
+                                  "rewrittenQuestion":  "Why does this project use asynchronous document vectorization after upload?",
+                                  "retrievalStrategy":  "hybrid_vector_keyword_rule_rerank",
+                                  "elapsedMs":  554,
+                                  "sources":  [
+                                                  {
+                                                      "serialNumber":  0,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "1",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "This project is a Java backend RAG knowledge base system based on Spring Boot, Spring AI, PostgreSQL, and pgvector. It supports knowledge base management, document upload, asynchronous vectorization, hybrid retrieval, query rewrite, rule based reranking, SSE streaming, citation tracing, and retrieval evaluation.",
+                                                      "cited":  false,
+                                                      "rerankScore":  18.260833333333334,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  1,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "2",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "The document upload flow starts in DocumentManagementService. After upload, the file is stored locally and a knowledge_document record is created. The document status starts as PENDING_VECTORIZATION. DocumentVectorizationTaskExecutor triggers asynchronous vectorization. DocumentVectorizationService changes the status to PROCESSING_VECTORIZATION, parses the file, cleans the text, splits it into chunks, writes chunk text to rag_chunk, writes embeddings to pgvector, and finally marks the document as VECTORIZED. If vectorization fails, the status becomes VECTORIZATION_FAILED.",
+                                                      "cited":  false,
+                                                      "rerankScore":  14.481666666666667,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  2,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "9",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "The application stores model API keys in environment variables instead of hardcoding them in application.yml. PgVectorStore writes documents in batches and throws an exception if any vector batch fails. PgVectorWriter uses Spring Retry for vector write failures. The local evaluation setup uses ModelScope Qwen/Qwen3-Embedding-8B with 4096 dimensional embeddings. Because pgvector HNSW does not support 4096 dimensions, the local pgvector index type is none for this evaluation.",
+                                                      "cited":  false,
+                                                      "rerankScore":  14.398333333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  3,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "10",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "The project is not a production grade RAG platform yet. It does not include authentication, tenant permission isolation, object storage, task queues, vector version switching, monitoring, rate limiting, BM25 retrieval, or a model based reranker. The keyword retrieval is a lightweight SQL LIKE implementation, not BM25. The reranker is rule based, not bge-reranker or Cross Encoder.",
+                                                      "cited":  false,
+                                                      "rerankScore":  9.318333333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  4,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "3",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "Every chunk keeps metadata fields including kb_id, file_id, file_name, file_type, page_number, and chunk_index. kb_id is used to isolate knowledge bases. file_id is used to delete old vectors and trace the document source. file_name, page_number, and chunk_index are used in sourceList for citation tracing.",
+                                                      "cited":  false,
+                                                      "rerankScore":  8.255833333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  }
+                                              ]
+                              },
+                              {
+                                  "question":  "What is the purpose of the rag_chunk table in this RAG project?",
+                                  "hit":  true,
+                                  "retrievedCount":  5,
+                                  "vectorHitCount":  10,
+                                  "keywordHitCount":  10,
+                                  "rewrittenQuestion":  "What is the purpose of the rag_chunk table in this RAG project?",
+                                  "retrievalStrategy":  "hybrid_vector_keyword_rule_rerank",
+                                  "elapsedMs":  430,
+                                  "sources":  [
+                                                  {
+                                                      "serialNumber":  0,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "4",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "DocumentRetriever implements hybrid retrieval. It first calls pgvector through Spring AI VectorStore to get semantic vector candidates. It also calls JdbcChunkTextRepository to search the rag_chunk table for keyword candidates. Candidates are merged by file_id, page_number, and chunk_index. If a chunk appears in both vector retrieval and keyword retrieval, the retrieval_channel becomes hybrid. Otherwise the channel is vector or keyword.",
+                                                      "cited":  false,
+                                                      "rerankScore":  19.366666666666667,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  1,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "2",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "The document upload flow starts in DocumentManagementService. After upload, the file is stored locally and a knowledge_document record is created. The document status starts as PENDING_VECTORIZATION. DocumentVectorizationTaskExecutor triggers asynchronous vectorization. DocumentVectorizationService changes the status to PROCESSING_VECTORIZATION, parses the file, cleans the text, splits it into chunks, writes chunk text to rag_chunk, writes embeddings to pgvector, and finally marks the document as VECTORIZED. If vectorization fails, the status becomes VECTORIZATION_FAILED.",
+                                                      "cited":  false,
+                                                      "rerankScore":  17.481666666666666,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  2,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "9",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "The application stores model API keys in environment variables instead of hardcoding them in application.yml. PgVectorStore writes documents in batches and throws an exception if any vector batch fails. PgVectorWriter uses Spring Retry for vector write failures. The local evaluation setup uses ModelScope Qwen/Qwen3-Embedding-8B with 4096 dimensional embeddings. Because pgvector HNSW does not support 4096 dimensions, the local pgvector index type is none for this evaluation.",
+                                                      "cited":  false,
+                                                      "rerankScore":  17.398333333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  3,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "10",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "The project is not a production grade RAG platform yet. It does not include authentication, tenant permission isolation, object storage, task queues, vector version switching, monitoring, rate limiting, BM25 retrieval, or a model based reranker. The keyword retrieval is a lightweight SQL LIKE implementation, not BM25. The reranker is rule based, not bge-reranker or Cross Encoder.",
+                                                      "cited":  false,
+                                                      "rerankScore":  16.318333333333335,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  4,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "8",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "RagEvaluationService powers the /api/chat/evaluate endpoint. It evaluates a question list with expectedKeywords. The response includes total, hitCount, hitRate, averageRetrievedCount, averageElapsedMs, totalElapsedMs, vectorHitCount, keywordHitCount, rewrittenQuestion, retrievalStrategy, and sources. This endpoint evaluates retrieval hit quality, not full answer quality.",
+                                                      "cited":  false,
+                                                      "rerankScore":  16.310833333333335,
+                                                      "retrievalChannel":  "hybrid"
+                                                  }
+                                              ]
+                              },
+                              {
+                                  "question":  "How does DocumentRetriever merge vector retrieval and keyword retrieval candidates?",
+                                  "hit":  true,
+                                  "retrievedCount":  5,
+                                  "vectorHitCount":  10,
+                                  "keywordHitCount":  9,
+                                  "rewrittenQuestion":  "How does DocumentRetriever merge vector retrieval and keyword retrieval candidates?",
+                                  "retrievalStrategy":  "hybrid_vector_keyword_rule_rerank",
+                                  "elapsedMs":  577,
+                                  "sources":  [
+                                                  {
+                                                      "serialNumber":  0,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "4",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "DocumentRetriever implements hybrid retrieval. It first calls pgvector through Spring AI VectorStore to get semantic vector candidates. It also calls JdbcChunkTextRepository to search the rag_chunk table for keyword candidates. Candidates are merged by file_id, page_number, and chunk_index. If a chunk appears in both vector retrieval and keyword retrieval, the retrieval_channel becomes hybrid. Otherwise the channel is vector or keyword.",
+                                                      "cited":  false,
+                                                      "rerankScore":  21.366666666666667,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  1,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "6",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "RuleBasedDocumentReranker is not a model reranker. It scores candidate chunks by keyword matches in chunk text, keyword matches in file name, keyword_score from keyword retrieval, retrieval_channel boost, and length score. The channel boost prefers hybrid candidates over vector candidates and keyword candidates.",
+                                                      "cited":  false,
+                                                      "rerankScore":  15.260833333333334,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  2,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "10",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "The project is not a production grade RAG platform yet. It does not include authentication, tenant permission isolation, object storage, task queues, vector version switching, monitoring, rate limiting, BM25 retrieval, or a model based reranker. The keyword retrieval is a lightweight SQL LIKE implementation, not BM25. The reranker is rule based, not bge-reranker or Cross Encoder.",
+                                                      "cited":  false,
+                                                      "rerankScore":  14.318333333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  3,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "8",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "RagEvaluationService powers the /api/chat/evaluate endpoint. It evaluates a question list with expectedKeywords. The response includes total, hitCount, hitRate, averageRetrievedCount, averageElapsedMs, totalElapsedMs, vectorHitCount, keywordHitCount, rewrittenQuestion, retrievalStrategy, and sources. This endpoint evaluates retrieval hit quality, not full answer quality.",
+                                                      "cited":  false,
+                                                      "rerankScore":  13.310833333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  4,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "9",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "The application stores model API keys in environment variables instead of hardcoding them in application.yml. PgVectorStore writes documents in batches and throws an exception if any vector batch fails. PgVectorWriter uses Spring Retry for vector write failures. The local evaluation setup uses ModelScope Qwen/Qwen3-Embedding-8B with 4096 dimensional embeddings. Because pgvector HNSW does not support 4096 dimensions, the local pgvector index type is none for this evaluation.",
+                                                      "cited":  false,
+                                                      "rerankScore":  11.398333333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  }
+                                              ]
+                              },
+                              {
+                                  "question":  "What signals does RuleBasedDocumentReranker use for reranking?",
+                                  "hit":  false,
+                                  "retrievedCount":  5,
+                                  "vectorHitCount":  10,
+                                  "keywordHitCount":  6,
+                                  "rewrittenQuestion":  "What signals does RuleBasedDocumentReranker use for reranking?",
+                                  "retrievalStrategy":  "hybrid_vector_keyword_rule_rerank",
+                                  "elapsedMs":  438,
+                                  "sources":  [
+                                                  {
+                                                      "serialNumber":  0,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "9",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "The application stores model API keys in environment variables instead of hardcoding them in application.yml. PgVectorStore writes documents in batches and throws an exception if any vector batch fails. PgVectorWriter uses Spring Retry for vector write failures. The local evaluation setup uses ModelScope Qwen/Qwen3-Embedding-8B with 4096 dimensional embeddings. Because pgvector HNSW does not support 4096 dimensions, the local pgvector index type is none for this evaluation.",
+                                                      "cited":  false,
+                                                      "rerankScore":  12.398333333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  1,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "10",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "The project is not a production grade RAG platform yet. It does not include authentication, tenant permission isolation, object storage, task queues, vector version switching, monitoring, rate limiting, BM25 retrieval, or a model based reranker. The keyword retrieval is a lightweight SQL LIKE implementation, not BM25. The reranker is rule based, not bge-reranker or Cross Encoder.",
+                                                      "cited":  false,
+                                                      "rerankScore":  9.318333333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  2,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "3",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "Every chunk keeps metadata fields including kb_id, file_id, file_name, file_type, page_number, and chunk_index. kb_id is used to isolate knowledge bases. file_id is used to delete old vectors and trace the document source. file_name, page_number, and chunk_index are used in sourceList for citation tracing.",
+                                                      "cited":  false,
+                                                      "rerankScore":  9.255833333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  3,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "5",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "QueryRewriteService rewrites user questions before retrieval. The purpose is to remove polite fillers and keep key entities, dates, technical terms, and constraints. If query rewrite fails, the original question is used as fallback.",
+                                                      "cited":  false,
+                                                      "rerankScore":  9.193333333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  4,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "4",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "DocumentRetriever implements hybrid retrieval. It first calls pgvector through Spring AI VectorStore to get semantic vector candidates. It also calls JdbcChunkTextRepository to search the rag_chunk table for keyword candidates. Candidates are merged by file_id, page_number, and chunk_index. If a chunk appears in both vector retrieval and keyword retrieval, the retrieval_channel becomes hybrid. Otherwise the channel is vector or keyword.",
+                                                      "cited":  false,
+                                                      "rerankScore":  6.366666666666666,
+                                                      "retrievalChannel":  "hybrid"
+                                                  }
+                                              ]
+                              },
+                              {
+                                  "question":  "How does CitationExtractor validate citation numbers generated by the model?",
+                                  "hit":  true,
+                                  "retrievedCount":  5,
+                                  "vectorHitCount":  10,
+                                  "keywordHitCount":  5,
+                                  "rewrittenQuestion":  "How does CitationExtractor validate citation numbers generated by the model?",
+                                  "retrievalStrategy":  "hybrid_vector_keyword_rule_rerank",
+                                  "elapsedMs":  460,
+                                  "sources":  [
+                                                  {
+                                                      "serialNumber":  0,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "7",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "RagAnswerer asks the model to answer only from context and cite sources with numbers such as [0] and [1]. CitationExtractor parses citation numbers with a regular expression. Valid citation numbers mark the matching RagSourceResponse as cited. Invalid citation numbers are returned in invalidCitationNumbers.",
+                                                      "cited":  false,
+                                                      "rerankScore":  16.256666666666668,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  1,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "9",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "The application stores model API keys in environment variables instead of hardcoding them in application.yml. PgVectorStore writes documents in batches and throws an exception if any vector batch fails. PgVectorWriter uses Spring Retry for vector write failures. The local evaluation setup uses ModelScope Qwen/Qwen3-Embedding-8B with 4096 dimensional embeddings. Because pgvector HNSW does not support 4096 dimensions, the local pgvector index type is none for this evaluation.",
+                                                      "cited":  false,
+                                                      "rerankScore":  10.398333333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  2,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "10",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "The project is not a production grade RAG platform yet. It does not include authentication, tenant permission isolation, object storage, task queues, vector version switching, monitoring, rate limiting, BM25 retrieval, or a model based reranker. The keyword retrieval is a lightweight SQL LIKE implementation, not BM25. The reranker is rule based, not bge-reranker or Cross Encoder.",
+                                                      "cited":  false,
+                                                      "rerankScore":  10.318333333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  3,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "3",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "Every chunk keeps metadata fields including kb_id, file_id, file_name, file_type, page_number, and chunk_index. kb_id is used to isolate knowledge bases. file_id is used to delete old vectors and trace the document source. file_name, page_number, and chunk_index are used in sourceList for citation tracing.",
+                                                      "cited":  false,
+                                                      "rerankScore":  8.255833333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  4,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "6",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "RuleBasedDocumentReranker is not a model reranker. It scores candidate chunks by keyword matches in chunk text, keyword matches in file name, keyword_score from keyword retrieval, retrieval_channel boost, and length score. The channel boost prefers hybrid candidates over vector candidates and keyword candidates.",
+                                                      "cited":  false,
+                                                      "rerankScore":  7.260833333333333,
+                                                      "retrievalChannel":  "vector"
+                                                  }
+                                              ]
+                              },
+                              {
+                                  "question":  "What document vectorization statuses are used by this project?",
+                                  "hit":  true,
+                                  "retrievedCount":  5,
+                                  "vectorHitCount":  10,
+                                  "keywordHitCount":  8,
+                                  "rewrittenQuestion":  "What document vectorization statuses are used by this project?",
+                                  "retrievalStrategy":  "hybrid_vector_keyword_rule_rerank",
+                                  "elapsedMs":  557,
+                                  "sources":  [
+                                                  {
+                                                      "serialNumber":  0,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "1",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "This project is a Java backend RAG knowledge base system based on Spring Boot, Spring AI, PostgreSQL, and pgvector. It supports knowledge base management, document upload, asynchronous vectorization, hybrid retrieval, query rewrite, rule based reranking, SSE streaming, citation tracing, and retrieval evaluation.",
+                                                      "cited":  false,
+                                                      "rerankScore":  13.260833333333334,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  1,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "3",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "Every chunk keeps metadata fields including kb_id, file_id, file_name, file_type, page_number, and chunk_index. kb_id is used to isolate knowledge bases. file_id is used to delete old vectors and trace the document source. file_name, page_number, and chunk_index are used in sourceList for citation tracing.",
+                                                      "cited":  false,
+                                                      "rerankScore":  12.255833333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  2,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "4",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "DocumentRetriever implements hybrid retrieval. It first calls pgvector through Spring AI VectorStore to get semantic vector candidates. It also calls JdbcChunkTextRepository to search the rag_chunk table for keyword candidates. Candidates are merged by file_id, page_number, and chunk_index. If a chunk appears in both vector retrieval and keyword retrieval, the retrieval_channel becomes hybrid. Otherwise the channel is vector or keyword.",
+                                                      "cited":  false,
+                                                      "rerankScore":  11.366666666666667,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  3,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "2",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "The document upload flow starts in DocumentManagementService. After upload, the file is stored locally and a knowledge_document record is created. The document status starts as PENDING_VECTORIZATION. DocumentVectorizationTaskExecutor triggers asynchronous vectorization. DocumentVectorizationService changes the status to PROCESSING_VECTORIZATION, parses the file, cleans the text, splits it into chunks, writes chunk text to rag_chunk, writes embeddings to pgvector, and finally marks the document as VECTORIZED. If vectorization fails, the status becomes VECTORIZATION_FAILED.",
+                                                      "cited":  false,
+                                                      "rerankScore":  9.481666666666667,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  4,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "9",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "The application stores model API keys in environment variables instead of hardcoding them in application.yml. PgVectorStore writes documents in batches and throws an exception if any vector batch fails. PgVectorWriter uses Spring Retry for vector write failures. The local evaluation setup uses ModelScope Qwen/Qwen3-Embedding-8B with 4096 dimensional embeddings. Because pgvector HNSW does not support 4096 dimensions, the local pgvector index type is none for this evaluation.",
+                                                      "cited":  false,
+                                                      "rerankScore":  8.398333333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  }
+                                              ]
+                              },
+                              {
+                                  "question":  "Why is chunk metadata important in this RAG system?",
+                                  "hit":  true,
+                                  "retrievedCount":  5,
+                                  "vectorHitCount":  10,
+                                  "keywordHitCount":  10,
+                                  "rewrittenQuestion":  "Why is chunk metadata important in this RAG system?",
+                                  "retrievalStrategy":  "hybrid_vector_keyword_rule_rerank",
+                                  "elapsedMs":  292,
+                                  "sources":  [
+                                                  {
+                                                      "serialNumber":  0,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "1",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "This project is a Java backend RAG knowledge base system based on Spring Boot, Spring AI, PostgreSQL, and pgvector. It supports knowledge base management, document upload, asynchronous vectorization, hybrid retrieval, query rewrite, rule based reranking, SSE streaming, citation tracing, and retrieval evaluation.",
+                                                      "cited":  false,
+                                                      "rerankScore":  16.260833333333334,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  1,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "3",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "Every chunk keeps metadata fields including kb_id, file_id, file_name, file_type, page_number, and chunk_index. kb_id is used to isolate knowledge bases. file_id is used to delete old vectors and trace the document source. file_name, page_number, and chunk_index are used in sourceList for citation tracing.",
+                                                      "cited":  false,
+                                                      "rerankScore":  16.255833333333335,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  2,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "2",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "The document upload flow starts in DocumentManagementService. After upload, the file is stored locally and a knowledge_document record is created. The document status starts as PENDING_VECTORIZATION. DocumentVectorizationTaskExecutor triggers asynchronous vectorization. DocumentVectorizationService changes the status to PROCESSING_VECTORIZATION, parses the file, cleans the text, splits it into chunks, writes chunk text to rag_chunk, writes embeddings to pgvector, and finally marks the document as VECTORIZED. If vectorization fails, the status becomes VECTORIZATION_FAILED.",
+                                                      "cited":  false,
+                                                      "rerankScore":  15.481666666666667,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  3,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "4",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "DocumentRetriever implements hybrid retrieval. It first calls pgvector through Spring AI VectorStore to get semantic vector candidates. It also calls JdbcChunkTextRepository to search the rag_chunk table for keyword candidates. Candidates are merged by file_id, page_number, and chunk_index. If a chunk appears in both vector retrieval and keyword retrieval, the retrieval_channel becomes hybrid. Otherwise the channel is vector or keyword.",
+                                                      "cited":  false,
+                                                      "rerankScore":  15.366666666666667,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  4,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "8",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "RagEvaluationService powers the /api/chat/evaluate endpoint. It evaluates a question list with expectedKeywords. The response includes total, hitCount, hitRate, averageRetrievedCount, averageElapsedMs, totalElapsedMs, vectorHitCount, keywordHitCount, rewrittenQuestion, retrievalStrategy, and sources. This endpoint evaluates retrieval hit quality, not full answer quality.",
+                                                      "cited":  false,
+                                                      "rerankScore":  14.310833333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  }
+                                              ]
+                              },
+                              {
+                                  "question":  "What problem does QueryRewriteService solve before retrieval?",
+                                  "hit":  true,
+                                  "retrievedCount":  5,
+                                  "vectorHitCount":  10,
+                                  "keywordHitCount":  3,
+                                  "rewrittenQuestion":  "What problem does QueryRewriteService solve before retrieval?",
+                                  "retrievalStrategy":  "hybrid_vector_keyword_rule_rerank",
+                                  "elapsedMs":  380,
+                                  "sources":  [
+                                                  {
+                                                      "serialNumber":  0,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "5",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "QueryRewriteService rewrites user questions before retrieval. The purpose is to remove polite fillers and keep key entities, dates, technical terms, and constraints. If query rewrite fails, the original question is used as fallback.",
+                                                      "cited":  false,
+                                                      "rerankScore":  11.193333333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  1,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "10",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "The project is not a production grade RAG platform yet. It does not include authentication, tenant permission isolation, object storage, task queues, vector version switching, monitoring, rate limiting, BM25 retrieval, or a model based reranker. The keyword retrieval is a lightweight SQL LIKE implementation, not BM25. The reranker is rule based, not bge-reranker or Cross Encoder.",
+                                                      "cited":  false,
+                                                      "rerankScore":  8.318333333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  2,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "9",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "The application stores model API keys in environment variables instead of hardcoding them in application.yml. PgVectorStore writes documents in batches and throws an exception if any vector batch fails. PgVectorWriter uses Spring Retry for vector write failures. The local evaluation setup uses ModelScope Qwen/Qwen3-Embedding-8B with 4096 dimensional embeddings. Because pgvector HNSW does not support 4096 dimensions, the local pgvector index type is none for this evaluation.",
+                                                      "cited":  false,
+                                                      "rerankScore":  6.398333333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  3,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "4",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "DocumentRetriever implements hybrid retrieval. It first calls pgvector through Spring AI VectorStore to get semantic vector candidates. It also calls JdbcChunkTextRepository to search the rag_chunk table for keyword candidates. Candidates are merged by file_id, page_number, and chunk_index. If a chunk appears in both vector retrieval and keyword retrieval, the retrieval_channel becomes hybrid. Otherwise the channel is vector or keyword.",
+                                                      "cited":  false,
+                                                      "rerankScore":  3.3666666666666667,
+                                                      "retrievalChannel":  "vector"
+                                                  },
+                                                  {
+                                                      "serialNumber":  4,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "8",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "RagEvaluationService powers the /api/chat/evaluate endpoint. It evaluates a question list with expectedKeywords. The response includes total, hitCount, hitRate, averageRetrievedCount, averageElapsedMs, totalElapsedMs, vectorHitCount, keywordHitCount, rewrittenQuestion, retrievalStrategy, and sources. This endpoint evaluates retrieval hit quality, not full answer quality.",
+                                                      "cited":  false,
+                                                      "rerankScore":  3.3108333333333335,
+                                                      "retrievalChannel":  "vector"
+                                                  }
+                                              ]
+                              },
+                              {
+                                  "question":  "How does PgVectorStore handle vector batch write failures?",
+                                  "hit":  true,
+                                  "retrievedCount":  5,
+                                  "vectorHitCount":  10,
+                                  "keywordHitCount":  8,
+                                  "rewrittenQuestion":  "How does PgVectorStore handle vector batch write failures?",
+                                  "retrievalStrategy":  "hybrid_vector_keyword_rule_rerank",
+                                  "elapsedMs":  363,
+                                  "sources":  [
+                                                  {
+                                                      "serialNumber":  0,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "9",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "The application stores model API keys in environment variables instead of hardcoding them in application.yml. PgVectorStore writes documents in batches and throws an exception if any vector batch fails. PgVectorWriter uses Spring Retry for vector write failures. The local evaluation setup uses ModelScope Qwen/Qwen3-Embedding-8B with 4096 dimensional embeddings. Because pgvector HNSW does not support 4096 dimensions, the local pgvector index type is none for this evaluation.",
+                                                      "cited":  false,
+                                                      "rerankScore":  19.398333333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  1,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "10",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "The project is not a production grade RAG platform yet. It does not include authentication, tenant permission isolation, object storage, task queues, vector version switching, monitoring, rate limiting, BM25 retrieval, or a model based reranker. The keyword retrieval is a lightweight SQL LIKE implementation, not BM25. The reranker is rule based, not bge-reranker or Cross Encoder.",
+                                                      "cited":  false,
+                                                      "rerankScore":  9.318333333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  2,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "2",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "The document upload flow starts in DocumentManagementService. After upload, the file is stored locally and a knowledge_document record is created. The document status starts as PENDING_VECTORIZATION. DocumentVectorizationTaskExecutor triggers asynchronous vectorization. DocumentVectorizationService changes the status to PROCESSING_VECTORIZATION, parses the file, cleans the text, splits it into chunks, writes chunk text to rag_chunk, writes embeddings to pgvector, and finally marks the document as VECTORIZED. If vectorization fails, the status becomes VECTORIZATION_FAILED.",
+                                                      "cited":  false,
+                                                      "rerankScore":  8.481666666666667,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  3,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "1",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "This project is a Java backend RAG knowledge base system based on Spring Boot, Spring AI, PostgreSQL, and pgvector. It supports knowledge base management, document upload, asynchronous vectorization, hybrid retrieval, query rewrite, rule based reranking, SSE streaming, citation tracing, and retrieval evaluation.",
+                                                      "cited":  false,
+                                                      "rerankScore":  8.260833333333334,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  4,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "4",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "DocumentRetriever implements hybrid retrieval. It first calls pgvector through Spring AI VectorStore to get semantic vector candidates. It also calls JdbcChunkTextRepository to search the rag_chunk table for keyword candidates. Candidates are merged by file_id, page_number, and chunk_index. If a chunk appears in both vector retrieval and keyword retrieval, the retrieval_channel becomes hybrid. Otherwise the channel is vector or keyword.",
+                                                      "cited":  false,
+                                                      "rerankScore":  6.366666666666666,
+                                                      "retrievalChannel":  "hybrid"
+                                                  }
+                                              ]
+                              },
+                              {
+                                  "question":  "Why is this project not a production grade RAG platform yet?",
+                                  "hit":  true,
+                                  "retrievedCount":  5,
+                                  "vectorHitCount":  10,
+                                  "keywordHitCount":  9,
+                                  "rewrittenQuestion":  "Why is this project not a production grade RAG platform yet?",
+                                  "retrievalStrategy":  "hybrid_vector_keyword_rule_rerank",
+                                  "elapsedMs":  363,
+                                  "sources":  [
+                                                  {
+                                                      "serialNumber":  0,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "10",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "The project is not a production grade RAG platform yet. It does not include authentication, tenant permission isolation, object storage, task queues, vector version switching, monitoring, rate limiting, BM25 retrieval, or a model based reranker. The keyword retrieval is a lightweight SQL LIKE implementation, not BM25. The reranker is rule based, not bge-reranker or Cross Encoder.",
+                                                      "cited":  false,
+                                                      "rerankScore":  24.318333333333335,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  1,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "8",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "RagEvaluationService powers the /api/chat/evaluate endpoint. It evaluates a question list with expectedKeywords. The response includes total, hitCount, hitRate, averageRetrievedCount, averageElapsedMs, totalElapsedMs, vectorHitCount, keywordHitCount, rewrittenQuestion, retrievalStrategy, and sources. This endpoint evaluates retrieval hit quality, not full answer quality.",
+                                                      "cited":  false,
+                                                      "rerankScore":  15.310833333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  2,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "1",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "This project is a Java backend RAG knowledge base system based on Spring Boot, Spring AI, PostgreSQL, and pgvector. It supports knowledge base management, document upload, asynchronous vectorization, hybrid retrieval, query rewrite, rule based reranking, SSE streaming, citation tracing, and retrieval evaluation.",
+                                                      "cited":  false,
+                                                      "rerankScore":  15.260833333333334,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  3,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "9",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "The application stores model API keys in environment variables instead of hardcoding them in application.yml. PgVectorStore writes documents in batches and throws an exception if any vector batch fails. PgVectorWriter uses Spring Retry for vector write failures. The local evaluation setup uses ModelScope Qwen/Qwen3-Embedding-8B with 4096 dimensional embeddings. Because pgvector HNSW does not support 4096 dimensions, the local pgvector index type is none for this evaluation.",
+                                                      "cited":  false,
+                                                      "rerankScore":  13.398333333333333,
+                                                      "retrievalChannel":  "hybrid"
+                                                  },
+                                                  {
+                                                      "serialNumber":  4,
+                                                      "fileName":  "rag-evaluation-corpus.md",
+                                                      "pageNumber":  "6",
+                                                      "chunkIndex":  "0",
+                                                      "context":  "RuleBasedDocumentReranker is not a model reranker. It scores candidate chunks by keyword matches in chunk text, keyword matches in file name, keyword_score from keyword retrieval, retrieval_channel boost, and length score. The channel boost prefers hybrid candidates over vector candidates and keyword candidates.",
+                                                      "cited":  false,
+                                                      "rerankScore":  10.260833333333334,
+                                                      "retrievalChannel":  "hybrid"
+                                                  }
+                                              ]
+                              }
+                          ]
+            }
+}
